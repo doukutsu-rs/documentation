@@ -267,6 +267,10 @@ The generated build will be placed in `app/app/build/outputs/apk/release`.
 
 ## Nintendo Switch (Horizon)
 
+{% hint style="danger" %}
+The build of this port is currently broken. The latest working commit: <a href="https://github.com/doukutsu-rs/doukutsu-rs/commit/7e6870e55f072e3f056dc1eef3974a1af26c7aae" target="_blank">7e6870e</a>.
+{% endhint %}
+
 {% include "../../.gitbook/includes/untitled.md" %}
 
 {% hint style="info" icon="circle-info" %}
