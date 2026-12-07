@@ -71,9 +71,7 @@ However, work on adding support for CS+ (PC, 2011) and CS+ Switch saves has alre
 
 ### Is a fixed window ratio (e.g. 4:3 as in the freeware) or resolution supported?
 
-This feature is already present in one of the development branches, and it's expected to be added to the nightly and stable builds in one of the future releases.
-
-Also this feature is implemented in the [DrGlaucous's fork](https://github.com/DrGlaucous/doukutsu-rs-nm). However, it doesn't have prebuilts, so you'll have to build it from the source code. See [initial-setup-and-compiling](modders-handbook/initial-setup-and-compiling/ "mention") (don't forget to add the `--release` argument to `cargo build`).
+This feature is available in nightly builds starting from version `1.0.0-835`.
 
 ## Platform Support
 
@@ -97,11 +95,7 @@ Although there are a number of unfinished experimental ports, specifically for i
 
 No way. You cannot change the location of touch screen controls and their size. You can only disable their display in `Options` -> `Controls` -> `Display touch controls` -> `OFF`.
 
-***
-
-Although you can try changing the size and position of the buttons in the source code and rebuild the executable file, but this is very inconvenient and will take some time to find the right values.
-
-If you're ready for it, in the file [src/input/touch\_controls.rs](https://github.com/doukutsu-rs/doukutsu-rs/blob/2f1159c14f671bb77e845d46b48de9fcfb5eb814/src/input/touch_controls.rs#L100-L146) on line 100-146 you can adjust the location of controls (the first argument of the `add_rect_tinted` function is an X-axis coordinate, and the second argument is a Y-axis coordinate), and in the file [src/input/touch\_player\_controller.rs](https://github.com/doukutsu-rs/doukutsu-rs/blob/2f1159c14f671bb77e845d46b48de9fcfb5eb814/src/input/touch_player_controller.rs#L81-L239) on line 81-239 you can adjust the zones for registering button presses (the zones in which the game will count pressing a particular button).
+You can track the development status of this feature in issue [#327](https://github.com/doukutsu-rs/doukutsu-rs/issues/327).
 
 ## Troubleshooting
 
@@ -130,7 +124,7 @@ However, in the settings, Japanese will be displayed as a language with missing 
 
 #### 2. Add Japanese data files as alternative
 
-If you want to keep the English translation, repeat the steps described in the first option, but instead of deleting the `data` folder containing the English translation, rename it (the new name doesn't matter). Then run doukutsu-rs so that the application can extract the necessary files. After that, rename the `data` folder containing the Japanese game files to `jp`. Rename the folder with the English translation data back to `data`, and place the `jp` folder inside it. After that, when you change the language in the settings, the in-game dialogs should be in the language you selected.
+If you want to keep the English translation, repeat the steps described in the first option, but instead of deleting the `data` folder containing the English translation, rename it (the new name doesn't matter). Then run doukutsu-rs so that the application can extract the necessary files. After that, rename the `data` folder containing the Japanese game files to `jp`. Rename the folder with the English translation data back to `data`, and place the `jp` folder inside it. After that, when you change the language in the settings, the in-game dialogues should be in the language you selected.
 
 ***
 
@@ -143,7 +137,7 @@ There will probably be an easier way to do this in the future, but for now, this
 * Easy - damage dealt by enemies is halved.
 * Hard - no life capsules and missile launcher.
 
-Also on difficutly level other than Normal, Quote (the player) will have a corresponding skin if CS+ data files are used.
+Also on difficulty level other than Normal, Quote (the player) will have a corresponding skin if CS+ data files are used.
 
 ### How to activate seasonal textures?
 
@@ -156,7 +150,7 @@ They're used automatically if `Graphics -> Seasonal textures` option is enabled 
 
 You **cannot** select a skin for Player 1.
 
-When CS+ game data is used, Player 1's skin changes auomatically during seasonal events (see [#how-to-activate-seasonal-textures](faq.md#how-to-activate-seasonal-textures "mention")) and when playing on a difficulty level other than Normal. These data files also allow you to select a skin for Player 2.
+When CS+ game data is used, Player 1's skin changes automatically during seasonal events (see [#how-to-activate-seasonal-textures](faq.md#how-to-activate-seasonal-textures "mention")) and when playing on a difficulty level other than Normal. These data files also allow you to select a skin for Player 2.
 
 ***
 
